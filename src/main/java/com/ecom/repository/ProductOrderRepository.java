@@ -8,6 +8,8 @@ import com.ecom.model.ProductOrder;
 
 public interface ProductOrderRepository extends JpaRepository<ProductOrder, Integer> {
 
-	List<ProductOrder> findByUserId(Integer userId);
+    List<ProductOrder> findByUserId(Integer userId);
+
+    ProductOrder findByOrderId(String orderId);
 
 }

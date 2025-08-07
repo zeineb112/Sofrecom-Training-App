@@ -20,9 +20,15 @@ public class CustomUser implements UserDetails {
 
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
-		SimpleGrantedAuthority authority = new SimpleGrantedAuthority(user.getRole());
-		return Arrays.asList(authority);
+		String role = user.getRole();
+
+		if (role == null || role.trim().isEmpty()) {
+			throw new IllegalArgumentException("User role must not be null or empty");
+		}
+
+		return Arrays.asList(new SimpleGrantedAuthority(role.trim()));
 	}
+
 
 	@Override
 	public String getPassword() {

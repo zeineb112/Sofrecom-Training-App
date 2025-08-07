@@ -4,6 +4,14 @@
 <head>
 	<meta charset="UTF-8">
 	<title>Training</title>
+	<!-- Display success or error messages -->
+	<div th:if="${session.errorMsg}" class="alert alert-danger text-center" role="alert">
+		<span th:text="${session.errorMsg}"></span>
+	</div>
+
+	<div th:if="${session.succMsg}" class="alert alert-success text-center" role="alert">
+		<span th:text="${session.succMsg}"></span>
+	</div>
 	<!-- FontAwesome CDN (needed for search icon) -->
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
